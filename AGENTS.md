@@ -10,7 +10,9 @@
 
 ## 运行注意
 
-- 本机 3100 端口是 `npm start` 的生产服务器，直接读 `.next/`。每次 `npm run build` 之后都要重启它（`PORT=3100 npm start`）：旧进程仍引用已被覆盖的脚本块，页面能打开但点击无反应。
+- 本机 3100 端口是 `npm start` 的生产服务器，直接读 `.next/`。每次 `npm run build` 之后都要重启它：旧进程仍引用已被覆盖的脚本块，页面能打开但点击无反应。
+- 重启一律用 `npm run restart`（停旧 → 重新构建 → 以独立进程启动 → 等到 `/api/ai/status` 能访问），只改配置不重建用 `npm run restart:nobuild`，只停用 `node scripts/restart-prod.mjs --stop`。不要手工顺着父进程链 kill：2026-12-03 曾因此把整个会话带崩。
+- AI 解读的 key 在 `.env.local`（`AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`），没有 key 时自动退回演示回复。
 
 ## Agent skills
 

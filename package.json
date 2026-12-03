@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node scripts/test-tz.mjs",
-    "test:baseline": "node scripts/test-tz.mjs --baseline"
+    "test:baseline": "node scripts/test-tz.mjs --baseline",
+    "restart": "node scripts/restart-prod.mjs",
+    "restart:nobuild": "node scripts/restart-prod.mjs --no-build"
   },
   "dependencies": {
     "clsx": "^2.1.1",

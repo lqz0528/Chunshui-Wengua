@@ -7,6 +7,8 @@ import {
   Boxes, CalendarClock, ChevronDown, CircleUser, Clover, Coins, Lightbulb, Loader2, Settings2, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CREDIT_BADGE } from "@/lib/credits";
+import { fetchAiStatus, type AiStatus } from "@/lib/ai-client";
 import { LANGS } from "./site-data";
 
 
@@ -23,11 +25,26 @@ export function SiteChrome() {
   const pathname = usePathname();
   const [langOpen, setLangOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  // 体验模式下才去查 AI 连接状态（挂载后取，避免 hydration 不一致）
+  const [ai, setAi] = useState<AiStatus | null>(null);
+
+  useEffect(() => {
+    if (!CREDIT_BADGE) return;
+    let alive = true;
+    fetchAiStatus().then((s) => {
+      if (alive) setAi(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const close = () => {
       setLangOpen(false);
       setGuideOpen(false);
+      setAccountOpen(false);
     };
     window.addEventListener("scroll", close, { passive: true });
     return () => window.removeEventListener("scroll", close);
@@ -101,17 +118,58 @@ export function SiteChrome() {
             </div>
           )}
         </div>
+        {/* 账户：未开启体验模式时沿用原站的「登录/注册」悬浮提示；开启后显示 ∞ 积分并可点开查看 AI 连接状态 */}
         <div className="relative group">
+          {CREDIT_BADGE && (
+            <span
+              className="pointer-events-none absolute right-full top-1/2 mr-2 -translate-y-1/2 rounded-full border-[0.5px] border-amber-300/40 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 shadow-sm whitespace-nowrap"
+              title="本地体验模式：积分无限，不扣减"
+            >
+              🪙 {CREDIT_BADGE}
+            </span>
+          )}
           <button
             type="button"
             aria-label="账户"
+            aria-expanded={accountOpen}
+            onClick={() => setAccountOpen((v) => !v)}
             className="inline-flex items-center justify-center size-9 rounded-md bg-background/80 backdrop-blur-sm border-[0.5px] border-border-300/15 shadow-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <CircleUser className="size-5" />
           </button>
-          <div className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-md bg-stone-800 px-3 py-1.5 text-xs font-medium text-white opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0">
-            登录/注册
-          </div>
+          {accountOpen && CREDIT_BADGE ? (
+            <div role="dialog" aria-label="账户信息" className="absolute right-0 top-full mt-2 w-56 rounded-xl border-[0.5px] border-border-300/15 bg-background p-3 shadow-lg">
+              <p className="text-xs font-semibold text-text-100">本地体验模式</p>
+              <dl className="mt-2 space-y-1.5 text-xs text-text-300">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">积分</dt>
+                  <dd className="font-semibold text-amber-700">∞ 不限</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">AI 解读</dt>
+                  <dd className="flex items-center gap-1.5">
+                    {ai === null ? (
+                      <Loader2 className="size-3 animate-spin" aria-label="正在检查" />
+                    ) : ai.configured ? (
+                      <>
+                        <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
+                        {ai.model}
+                      </>
+                    ) : (
+                      <span className="text-amber-600">未配置 key</span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-2 text-[11px] leading-relaxed text-text-400">
+                {ai?.configured ? "起卦页点「AI 解读」即可向真实模型提问。" : "在 .env.local 里填 AI_API_KEY 后重新构建即可接通。"}
+              </p>
+            </div>
+          ) : (
+            <div className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-md bg-stone-800 px-3 py-1.5 text-xs font-medium text-white opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0">
+              登录/注册
+            </div>
+          )}
         </div>
       </div>
 

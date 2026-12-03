@@ -46,3 +46,6 @@ node_modules/.cache/
 # 本地草稿：日志与 200MB 级的原站抓取证据不入库
 .scratch/**/*.log
 .scratch/tool-parity/rea/site-js.evidence.json
+
+# 本地体验配置（无限积分 + AI key）按用户要求入库，仓库没有远端；要换 key 时改这里
+!.env.local

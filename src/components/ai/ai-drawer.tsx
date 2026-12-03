@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, useSyncExternalStore } from "react";
 import { Copy, Send, Sparkles, X, Check, GripVertical, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { contextLine, mockReply, suggestedQuestions, type AiInsightInput } from "@/lib/ai-mock";
+import { contextLine, suggestedQuestions, type AiInsightInput } from "@/lib/ai-mock";
+import { askInsight, fetchAiStatus, type AiStatus } from "@/lib/ai-client";
 
 /* ---------------- 上下文 ---------------- */
 
@@ -95,6 +96,8 @@ interface Msg {
   role: "user" | "assistant";
   content: string;
   streaming?: boolean;
+  /** 回退到备用模型时的说明（如「主模型 glm-5.4 暂不可用（余额不足），本次由 glm-4-flash 回答」） */
+  note?: string;
 }
 
 const WIDTH_KEY = "gua-chatbox-width";
@@ -126,6 +129,19 @@ function AiDrawer() {
   const width = draggedWidth ?? storedWidth;
   const setWidth = (w: number) => setDraggedWidth(w);
 
+  // 服务端是否配置了真实模型（没配就用演示回复）；只在挂载后取一次，避免 hydration 不一致
+  const [ai, setAi] = useState<AiStatus | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetchAiStatus().then((s) => {
+      if (alive) setAi(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const abortRef = useRef<AbortController | null>(null);
+
   // 切换上下文时清空对话（在渲染期间根据上一次的 key 调整 state，避免 effect 内 setState）
   const sessionKey = isOpen ? JSON.stringify(insight) + JSON.stringify(options) : "";
   const [prevKey, setPrevKey] = useState(sessionKey);
@@ -143,37 +159,63 @@ function AiDrawer() {
   const stop = () => {
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = null;
+    abortRef.current?.abort();
+    abortRef.current = null;
+  };
+  useEffect(() => stop, []);
+
+  // 把整段回复用打字机效果放出来（真实模型回复与演示回复共用）
+  const typeOut = (full: string, note?: string) => {
+    let i = 0;
+    setMsgs((m) => [...m, { role: "assistant", content: "", streaming: true, note }]);
+    const step = full.length > 400 ? 6 : 4;
+    timerRef.current = setInterval(() => {
+      i = Math.min(full.length, i + step);
+      const chunk = full.slice(0, i);
+      setMsgs((m) => {
+        const copy = [...m];
+        copy[copy.length - 1] = { ...copy[copy.length - 1], content: chunk, streaming: i < full.length };
+        return copy;
+      });
+      if (i >= full.length) {
+        stop();
+        setMsgs((m) => {
+          const copy = [...m];
+          copy[copy.length - 1] = { ...copy[copy.length - 1], streaming: false };
+          return copy;
+        });
+      }
+    }, 20);
   };
 
   const send = (text: string) => {
     const q = text.trim();
     if (!q || thinking || !insight) return;
     setInput("");
+    const history = msgs.filter((x) => !x.streaming).map(({ role, content }) => ({ role, content }));
     setMsgs((m) => [...m, { role: "user", content: q }]);
     setThinking(true);
-    const full = mockReply(insight, q, msgs.filter((x) => x.role === "user").length);
-    setTimeout(() => {
-      setThinking(false);
-      let i = 0;
-      setMsgs((m) => [...m, { role: "assistant", content: "", streaming: true }]);
-      timerRef.current = setInterval(() => {
-        i = Math.min(full.length, i + 4);
-        const chunk = full.slice(0, i);
-        setMsgs((m) => {
-          const copy = [...m];
-          copy[copy.length - 1] = { role: "assistant", content: chunk, streaming: i < full.length };
-          return copy;
-        });
-        if (i >= full.length) {
-          stop();
-          setMsgs((m) => {
-            const copy = [...m];
-            copy[copy.length - 1] = { ...copy[copy.length - 1], streaming: false };
-            return copy;
-          });
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    askInsight(insight, q, history, history.filter((x) => x.role === "user").length, ctrl.signal)
+      .then((r) => {
+        if (ctrl.signal.aborted || !r.reply) return;
+        if (r.source === "error") {
+          setThinking(false);
+          setMsgs((m) => [...m, { role: "assistant", content: r.reply }]);
+          return;
         }
-      }, 24);
-    }, 900);
+        // 与原站一致：回复前先停顿一下，再开始输出
+        setTimeout(() => {
+          if (ctrl.signal.aborted) return;
+          setThinking(false);
+          typeOut(r.reply, r.note);
+        }, r.source === "ai" ? 300 : 900);
+      })
+      .finally(() => {
+        if (abortRef.current === ctrl) abortRef.current = null;
+        setThinking((t) => (ctrl.signal.aborted ? false : t));
+      });
   };
 
   const copyMsg = async (i: number, text: string) => {
@@ -243,6 +285,13 @@ function AiDrawer() {
             {insight && (
               <p className="mt-1 truncate font-mono text-[11px] text-text-400">{contextLine(insight)}</p>
             )}
+            {ai && (
+              <p className="mt-1 flex items-center gap-1.5 text-[11px] text-text-400">
+                <span className={cn("inline-block size-1.5 rounded-full", ai.configured ? "bg-emerald-500" : "bg-amber-400")} aria-hidden />
+                {ai.configured ? `AI 解读已连接 · ${ai.model}` : "未配置 AI_API_KEY，当前为演示回复"}
+                {ai.unlimitedCredits && <span className="ml-1 text-amber-600">· 积分 ∞</span>}
+              </p>
+            )}
           </div>
           <button type="button" onClick={close} aria-label="关闭" className="rounded-md p-1 text-muted-foreground hover:bg-bg-200 hover:text-foreground">
             <X className="size-4" />
@@ -276,6 +325,9 @@ function AiDrawer() {
               <div className={cn("relative max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed", m.role === "user" ? "bg-blue-500 text-white rounded-br-sm" : "bg-bg-000 border-[0.5px] border-border-300/15 text-text-200 shadow-sm rounded-bl-sm")}>
                 <Markdown text={m.content} />
                 {m.streaming && <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-[2px] bg-amber-500 animate-yao-pulse" />}
+                {m.role === "assistant" && m.note && !m.streaming && (
+                  <p className="mt-2 border-t border-border-300/10 pt-1.5 text-[11px] leading-relaxed text-amber-700/80">{m.note}</p>
+                )}
                 {m.role === "assistant" && !m.streaming && (
                   <button
                     type="button"

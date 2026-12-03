@@ -35,16 +35,16 @@ export function suggestedQuestions(input: AiInsightInput): string[] {
   ];
 }
 
-/** 顶部一句话上下文（与原站格式一致） */
+/** 顶部一句话上下文（与原站格式一致；之卦/互卦/变卦没传时不再输出空名字，否则模型会自己脑补一个） */
 export function contextLine(input: AiInsightInput): string {
   const n = input.moving?.length ?? 0;
   switch (input.method) {
     case "dayan":
-      return `大衍筮法本卦${input.main ?? ""}（${n ? `${n}爻动` : "无爻变"}），之卦${input.changed ?? ""}`;
+      return `大衍筮法本卦${input.main ?? ""}（${n ? `${n}爻动` : "无爻变"}）${input.changed ? `，之卦${input.changed}` : ""}`;
     case "meihua":
-      return `梅花易数本卦${input.main ?? ""}（第${input.moving?.[0] ?? "-"}爻变），互卦${input.mutual ?? ""}，变卦${input.changed ?? ""}`;
+      return `梅花易数本卦${input.main ?? ""}（第${input.moving?.[0] ?? "-"}爻变）${input.mutual ? `，互卦${input.mutual}` : ""}${input.changed ? `，变卦${input.changed}` : ""}`;
     case "liuyao":
-      return `六爻：${input.main ?? ""}（${(input.moving ?? []).join("、") || "无"}爻动），变卦${input.changed ?? ""}`;
+      return `六爻：${input.main ?? ""}（${(input.moving ?? []).join("、") || "无"}爻动）${input.changed ? `，变卦${input.changed}` : ""}`;
     case "xiaoliuren":
       return `小六壬：${(input.sanGong ?? []).join("→")}`;
     default:
@@ -71,12 +71,15 @@ export function mockReply(input: AiInsightInput, question: string, turn: number)
   paragraphs.push(opening);
 
   if (input.method === "xiaoliuren") {
-    const [t, d, r] = input.sanGong ?? [];
+    const [t = "－", d = "－", r = "－"] = input.sanGong ?? [];
+    const verdict = XLR_VERDICT[r] ?? "事情走势尚不明朗，宜再起一课核对";
     paragraphs.push(
-      `这次起课落在 **${r}**。天宫${t}代表起因，地宫${d}代表过程，人宫${r}代表最终结果。三宫一路推下来，可以看出事情从「${t}」起步，经由「${d}」的发展，最终落在「${r}」上。`,
+      `**结论：${verdict}。** 这次起课落在 **${r}**。天宫${t}主起因，地宫${d}主过程，人宫${r}主结果：事情由「${t}」起步，经「${d}」的推演，最终应在「${r}」上。`,
     );
     paragraphs.push(
-      "建议您在近期保持心态平和，不要急于求成。小六壬重在「速断」，结果仅供参考，具体决策仍需结合现实情况综合判断。",
+      `- 有利面：${XLR_HINT[r]?.[0] ?? "结果宫位不弱，可以推进"}。`,
+      `- 要避开：${XLR_HINT[r]?.[1] ?? "过程中不要反复改主意"}。`,
+      `- 应期：小六壬主速，${XLR_TIMING[r] ?? "三日至半月内"}可见分晓。`,
     );
     return paragraphs.join("\n\n");
   }
@@ -109,16 +112,42 @@ export function mockReply(input: AiInsightInput, question: string, turn: number)
   paragraphs.push(
     pick(
       [
-        "综合来看，这件事目前处于一个可以有所作为的阶段，但需要注意节奏，不宜操之过急。保持诚信、循序渐进，结果会朝好的方向发展。",
-        "整体而言，卦象提示需要耐心等待时机。现在更重要的是把基本功做扎实，等条件成熟再果断行动。",
-        "从卦象上看，外部环境对您是有利的，关键在于是否能够把握住时机、协调好身边的人际关系。",
+        `**结论：可以推进，但要掌握节奏。** 卦象显示目前处于可有所作为的阶段，关键是不要一次把力气用尽——先做成一小步，再根据反馈加码。`,
+        `**结论：时机未到，宜先蓄力。** 现在更重要的是把准备做扎实，等到卦中动爻所指向的时机成熟，再果断出手。`,
+        `**结论：外部条件对你有利，成败在于用人。** 把身边的关系协调好，让对的人在对的位置上，事情自然往前走。`,
       ],
       seed + 3,
     ),
   );
-  paragraphs.push("以上解读基于《周易》卦爻辞与传统易学原理，仅供参考。实际决策还请您结合自身情况理性判断。");
+  paragraphs.push("以上为卦象推演，具体决策请结合实际情况。");
   return paragraphs.join("\n\n");
 }
+
+/* 小六壬离线演示用的直断表（真实模型由 /api/ai/insight 调用，不走这里） */
+const XLR_VERDICT: Record<string, string> = {
+  大安: "事情平稳，按部就班即可成",
+  留连: "事情有拖延，需要多花时间周旋",
+  速喜: "喜事临门，近期有好消息",
+  赤口: "有口舌是非，谨言慎行可避",
+  小吉: "小有吉利，谋事多合",
+  空亡: "所谋落空，不宜强求，另寻出路",
+};
+const XLR_HINT: Record<string, [string, string]> = {
+  大安: ["稳中有进，适合按原计划推进", "频繁改动计划"],
+  留连: ["事情仍在暗中发展，耐心等消息", "催促与施压，越催越慢"],
+  速喜: ["主动出击、传递消息、谈合作", "犹豫拖延错过窗口"],
+  赤口: ["先厘清事实、白纸黑字留证据", "与人争执、口头承诺"],
+  小吉: ["贵人多为女性或年长者，可求助", "独自硬扛"],
+  空亡: ["趁空档整理、复盘、另起方案", "投入大额金钱或签长约"],
+};
+const XLR_TIMING: Record<string, string> = {
+  大安: "七日内",
+  留连: "一至两个月",
+  速喜: "三日内",
+  赤口: "半月内",
+  小吉: "五日内",
+  空亡: "过了这个节点再看",
+};
 
 function describeTrigrams(h: Hexagram): string {
   const { upper, lower } = h;
