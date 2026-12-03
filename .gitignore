@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 对照测试：vitest 三时区 JSON 报告缓存
+node_modules/.cache/
+
+# 本地草稿：日志与 200MB 级的原站抓取证据不入库
+.scratch/**/*.log
+.scratch/tool-parity/rea/site-js.evidence.json

@@ -10,6 +10,20 @@ npm run dev        # 开发模式 http://localhost:3000
 npm run build && npm run start   # 正式构建 + 启动
 ```
 
+## 对照测试
+
+`test/reference/` 是从原站（gua.time.actor）逐函数移植的**参考答案**：农历/干支、梅花步骤、大衍步骤、小六壬、六爻排盘与时间口径、AI 上下文行与建议问题。`test/*.test.ts` 用它们对照本地算法层 `src/lib/*`，规格与工单在 `.scratch/tool-parity/`，差距清单（基线）在 `.scratch/parity/baseline.md`。
+
+```bash
+npm test               # vitest 在 Asia/Shanghai、UTC、America/New_York 三个时区各跑一遍（当前时间固定为 2026-12-02 12:00 上海）
+npm run test:baseline  # 同上，并把失败清单写到 .scratch/parity/baseline.md（后续工单逐条清零）
+npx vitest run test/meihua.steps.test.ts        # 单跑一个文件
+npx vitest run test/parity.boundary.test.ts -u  # 参考答案有修正时更新快照（三时区各跑一次）
+npm run typecheck
+```
+
+应用层尚未按规格修正的函数会在测试里以「尚未实现（工单 NN）」失败，这是预期状态；见 `.scratch/tool-parity/issues/01-*.md`。
+
 ## 已复刻的页面
 
 | 路由 | 内容 |
@@ -47,7 +61,13 @@ src/
     ai-mock.ts         AI 抽屉的演示回复
   data/hexagrams.json  六十四卦卦辞与爻辞（简体中文）
 public/gua/            原站图标、主视觉背景、介绍视频
+test/
+  reference/          原站算法的参考答案（只被测试引用，应用代码不依赖）
+  *.test.ts           对照测试：边界时刻、大衍随机源与步骤、梅花步骤、六爻手动循环、AI 上下文
+  __snapshots__/      33 个边界时刻的参考答案快照（与时区无关 + 三时区六爻日历）
+scripts/test-tz.mjs   三时区测试运行器，生成 baseline.md
 site/                  原站抓取镜像与研究资料（仅作参考，不参与构建）
+.scratch/tool-parity/  算法对照规格、工单、原站脚本证据（.scratch/parity/baseline.md 为失败基线）
 ```
 
 ## 设计令牌
