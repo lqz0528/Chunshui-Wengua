@@ -1,0 +1,155 @@
+total=481 hit=327 missing=154
+custom_desc_intro	由于起卦方法的丰富多样，包括时间起卦、数字起卦、方位起卦、物象起卦等等，这里特别提供了自定义功能，助力周易卦象爱好者高效学习、研究与解读。
+custom_desc_scene_title	🎯 适用场景
+custom_desc_advantage_title	⚡ 特点优势
+custom_changing	{lines}爻动
+disclaimer	⚠️ 重要提示：本服务仅供参考和启发之用。 重要的人生决策应当结合个人直觉、理性分析和适当的专业建议来综合做出。 易经占卜是一种古老的智慧传统，旨在提供思考角度而非绝对预测。
+copyright	传承智慧 拥抱科技
+normal_user	普通用户
+credits_balance	积分余额
+credits_available	可用积分
+credits_monthly	月度积分
+credits_reset	下次重置：{date}
+credits_usage_tip	优先使用月度积分，附加积分可累计。
+credits_buy_additional	购买附加积分
+credits_upgrade	升级
+credit_checking	验证中...
+credit_insufficient	积分不足，本次起卦需要 {cost} 积分。
+credit_insufficient_with_balance	积分不足，本次起卦需要 {cost} 积分。当前余额 {current} 积分。
+credit_failed	扣除积分失败，请稍后再试。
+credit_network_error	网络错误，请稍后再试。
+credit_buy_now	购买积分
+history	对话记录
+whats_new	最新动态
+logout	退出登录
+upgrade	升级会员
+unlock_all	解锁全部功能
+otherlinks	全部应用
+bazilink	时者八字
+xuankonglink	时者玄空
+tarotlink	时者塔罗
+qianlink	时者解签
+membership_monthly	月度会员
+membership_quarterly	季度会员
+membership_annual	年度会员
+days_left	天剩余
+hours_left	小时剩余
+minutes_left	分钟剩余
+expired	已过期
+manage_subscription	管理订阅
+pricing_free_feature4	社区支持
+pricing_free_feature5	起卦记录留存
+pricing_premium_feature5	会员专属内容与福利
+pricing_premium_feature6	跨应用数据互通
+pricing_unlock	首批 100 位创始会员（仅剩 13 个名额）
+pricing_80_off	立减 80%
+hexagram_search_placeholder	搜索序号、卦名、卦象或卦辞...
+hexagram_no_result	未找到匹配的卦象，请尝试其他关键词
+hexagram_stats	共显示 {count} 个卦象{search}
+hexagram_loading	正在加载卦象...
+hexagram_line_interpretation	释义：
+dayan_yao_calc_start	🔢 第{{index}}爻计算开始
+dayan_split	分蓍草为两组
+dayan_split_value	49根 → 两堆
+dayan_three_operations	三次揲蓍演算
+dayan_three_operations_value	计算中...
+dayan_mod_four	求余数除以4
+dayan_mod_four_value	得数
+dayan_old_yin	老阴 ⚋
+dayan_young_yang	少阳 ⚊
+dayan_young_yin	少阴 ⚋
+dayan_old_yang	老阳 ⚊
+dayan_old_yin_changing	老阴 ⚋ 🌟动爻
+dayan_old_yang_changing	老阳 ⚊ 🌟动爻
+dayan_yao_result	第{{index}}爻结果确定
+dayan_main_ai_title	本卦 AI 深度解析
+dayan_main_ai_desc	基于大衍筮法本卦的智能解读与建议
+dayan_main_ai_label	本卦说明：
+dayan_main_ai_content	本卦代表事物的初始状态和目前的情况，通过大衍筮法得出，反映当前的现状、环境和基本条件。
+dayan_changed_ai_title	之卦 AI 深度解析
+dayan_changed_ai_desc	基于大衍筮法之卦的未来趋势预测
+dayan_changed_ai_label	之卦说明：
+dayan_changed_ai_content	之卦由本卦的变爻（老阴、老阳）按"老变少不变"原则变化而来，代表事物发展的最终趋势和结果。
+meihua_main_ai_title	本卦 AI 深度解析
+meihua_main_ai_desc	基于梅花易数本卦的智能解读与建议
+meihua_main_ai_label	🎯 本卦说明：
+meihua_main_ai_content	本卦代表事物的初始状态和目前的情况，反映当前的现状、环境和基本条件，是整个推演的起点和基础。
+meihua_changed_ai_title	变卦 AI 深度解析
+meihua_changed_ai_desc	基于梅花易数变卦的未来趋势预测
+meihua_changed_ai_label	🔮 变卦说明：
+meihua_changed_ai_content	变卦由本卦的动爻变化而来，代表事物发展的最终结果和未来趋势，是整个推演要预测的结局和目标。
+meihua_mutual_ai_title	互卦 AI 深度解析
+meihua_mutual_ai_desc	基于梅花易数互卦的内在关系与潜在趋势
+meihua_mutual_ai_label	💡 互卦说明：
+meihua_mutual_ai_content	互卦由本卦的内在变化形成，第2、3、4爻组成下卦，第3、4、5爻组成上卦，反映事物发展的内在机理和隐含的变化趋势。
+meihua_scene_title	🎯 适用场景
+meihua_scene_item1	• 把握最佳行动时机
+meihua_scene_item2	• 分析事物发展趋势
+meihua_scene_item3	• 了解当前形势状态
+meihua_scene_item4	• 预测未来变化方向
+meihua_advantage_title	⚡ 特点优势
+meihua_advantage_item1	• 基于时间规律，科学合理
+meihua_advantage_item2	• 注重时机把握，实用性强
+meihua_advantage_item3	• 本卦·互卦·变卦分析，层次丰富
+meihua_advantage_item4	• 适合趋势分析和时机选择
+timeform_error	请输入完整的时间
+calc_in_progress	正在计算...
+calc_finalizing	✨ 卦象计算完成，正在生成结果...
+calc_thinking_1	🤔 分析数据模式...
+calc_thinking_1_value	处理中
+calc_thinking_2	🔍 验证计算结果...
+calc_thinking_2_value	校验中
+calc_thinking_3	⚡ 优化计算路径...
+calc_thinking_3_value	优化中
+calc_thinking_4	🎯 准备输出结果...
+meihua_calc_step_upper_sum_value	年月日数值求和
+meihua_calc_step_upper_value	{{sum}} % 8 = {{mod}} → {{trigram}}
+meihua_calc_step_lower_sum_value	上卦数值+时辰
+meihua_calc_step_lower_value	{{sum}} % 8 = {{mod}} → {{trigram}}
+meihua_calc_step_changing_value	{{sum}} % 6 = {{mod}} → 第{{line}}爻
+meihua_calc_step_changed_value	第{{line}}爻变动
+shaoyang	少阳⚊
+laoyang	老阳⚊
+shaoyin	少阴⚋
+laoyin	老阴⚋
+hexagram_lines_order	卦象（从下到上）：
+connecting	正在连接...
+unknown_hexagram	未知卦
+general_iching_interpretation	通用易经解读
+ai_no_answer	抱歉，我暂时无法回答您的问题，请稍后重试。
+ai_response_failed	AI 响应失败
+ai_service_unavailable	抱歉，AI 服务暂时不可用，请稍后重试。
+happyusers	来自 250+ 位用户的评价
+rewards	奖励
+invite_friends	邀请好友
+xiaoliuren.time_desc	根据当前的时间或指定任意时间自动计算起课，适合需要即时起课的情况。
+xiaoliuren.loading_lunar	正在获取农历信息...
+xiaoliuren.info_title	📅 起课信息
+xiaoliuren.solar_time	公历时间：
+xiaoliuren.ren_gong	人宫（落宫）
+xiaoliuren.intro_desc	小六壬又称"马前课"、"掐指一算"，是最简便的即时预测术。无需复杂排盘，掐指即可成课，秒出结果。适合需要快速决策的日常场景。
+xiaoliuren.scene_title	📍 适用场景
+xiaoliuren.scene_item1	• 寻物找人：遗失物品、走失宠物
+xiaoliuren.scene_item2	• 出行吉凶：外出、旅行、约会
+xiaoliuren.scene_item3	• 事业决策：合作投资、面试跳槽
+xiaoliuren.scene_item4	• 感情婚姻：姻缘、桃花、复合
+xiaoliuren.scene_item5	• 健康疾病：病情发展、就医方向
+xiaoliuren.scene_item6	• 日常琐事：等人、天气、来意
+xiaoliuren.advantage_title	⚡ 特点优势
+xiaoliuren.advantage_item1	• 极简快捷：秒级起课，无需排盘
+xiaoliuren.advantage_item2	• 随时可用：手指即是工具，随时可占
+xiaoliuren.advantage_item3	• 直观明了：六神吉凶一目了然
+xiaoliuren.advantage_item4	• 体用结合：不止吉凶，还看发展态势
+xiaoliuren.advantage_item5	• 三盘合一：天、地、人全面分析
+xiaoliuren.advantage_item6	• 应期精准：可断事情发生时间
+xiaoliuren.tips_item1	• 落宫定吉凶大势
+xiaoliuren.tips_item2	• 体用看发展趋势
+xiaoliuren.tips_item3	• 三宫看过程演变
+xiaoliuren.tips_item4	• 生克判关系远近
+xiaoliuren.tips_item5	• 六亲断人事对象
+xiaoliuren.tips_item6	• 数应推时间应期
+liuyao.invalidInput	起卦输入无效
+liuyao.castingPrefix	正在摇
+liuyao.relativeBasis	六亲基准 · {{element}}宫
+liuyao.primaryLine	本爻
+redeem_code	兑换码

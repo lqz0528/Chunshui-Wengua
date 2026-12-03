@@ -1,0 +1,41 @@
+{
+  "name": "时者问卦 - 易经占卜与AI解析",
+  "short_name": "时者问卦",
+  "description": "融合千年易经智慧与现代AI技术，提供大衍筮法、梅花易数占卜服务，为你的决策提供深度洞察和智慧指导",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "orientation": "portrait-primary",
+  "categories": ["lifestyle", "entertainment", "education"],
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ]
+}

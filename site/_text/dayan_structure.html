@@ -1,0 +1,266 @@
+<body class="h-full antialiased bg-bg-100">
+<div hidden="">
+<!--$-->
+<!--/$-->
+</div>
+<div class="min-h-full">
+<div class="fixed top-4 right-4 md:top-8 md:right-8 z-50 flex items-center gap-3">
+<button data-slot="dropdown-menu-trigger" class="inline-flex items-center justify-center whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 has-[&gt;svg]:px-2.5 w-[30px] px-0 font-mono text-sm font-bold tracking-[0.09375rem] rounded-none text-accent-foreground/80" type="button" id="radix-_R_asdb_" aria-haspopup="menu" aria-expanded="false" data-state="closed">简</button>
+<div class="flex items-center">
+<button type="button" class="cursor-pointer shadow-none border-0 focus:outline-none focus:ring-0" id="radix-_R_1qsdb_" aria-haspopup="menu" aria-expanded="false" data-state="closed" data-slot="tooltip-trigger">
+<svg/>
+</button>
+</div>
+</div>
+<div class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 z-50 w-full bg-background backdrop-blur supports-[backdrop-filter]:bg-background/60 border-t-[0.5px] pb-1-safe" style="padding-bottom:env(safe-area-inset-bottom)">
+<div class="grid h-16 grid-cols-5 px-4">
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/xiaoliuren">
+<svg/>
+<span class="w-full truncate px-1 text-center">道家小六壬</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-amber-500" href="/dayan">
+<svg/>
+<span class="w-full truncate px-1 text-center text-amber-500">大衍筮法</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/meihua">
+<svg/>
+<span class="w-full truncate px-1 text-center">梅花易数</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/liuyao">
+<svg/>
+<span class="w-full truncate px-1 text-center">六爻起卦</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/custom">
+<svg/>
+<span class="w-full truncate px-1 text-center">手动起卦</span>
+</a>
+</div>
+</div>
+<button type="button" class="fixed z-40 flex items-center justify-center duration-300 bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-8 md:right-8 size-12 rounded-full bg-primary/5 backdrop-blur-sm text-amber-600 hover:bg-amber-600/90 transition-all hover:scale-110 hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="开始引导" title="开始引导">
+<svg/>
+</button>
+<main>
+<div class="pt-25" style="max-width:100vw;min-width:0;overflow:hidden">
+<div class="container mx-auto">
+<div class="mb-8">
+<button data-slot="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:hover:bg-accent/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 text-text-500 hover:text-text-100 hover:bg-bg-300 absolute top-4 left-4 md:top-8 md:left-8">
+<svg/>返回首页</button>
+<div class="text-center space-y-9 pb-5">
+<h1 class="font-serif font-bold text-5xl md:text-7xl text-text-100">大衍筮法</h1>
+<p class="font-serif font-medium text-text-300 text-xl md:text-2xl max-w-2xl mx-auto px-4">传统推演筮法，揭示事物发展趋势</p>
+</div>
+</div>
+<div class="text-center mb-20">
+<button data-slot="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground h-10 has-[&gt;svg]:px-4 px-10 py-5 text-lg font-medium !text-white text-shadow-md rounded-xl bg-amber-500 hover:bg-amber-700 shadow-[0_5px_0_0_rgba(120,53,15,1)] hover:shadow-[0_1px_0_0_rgba(120,53,15,1)] hover:translate-y-[4px] transition-all duration-300 border-0 inset-shadow-sm">开始随机起卦</button>
+<p class="mt-2 flex items-center justify-center gap-1 text-xs text-muted-foreground/70">每次消耗<span>3</span>
+<svg/>
+</p>
+</div>
+<div class="max-w-3xl mx-auto px-4">
+<div data-slot="card" class="text-card-foreground flex flex-col gap-6 py-6 bg-bg-000 rounded-2xl border-[0.5px] border-border-300/15 w-full shadow-none">
+<div data-slot="card-header" class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6">
+<div data-slot="card-title" class="font-semibold text-xl text-text-200">关于大衍筮法</div>
+<div data-slot="card-description" class="text-muted-foreground text-md">
+<p>大衍筮法是《周易》中记载的唯一筮法，也称为揲蓍法或蓍占。它是一种通过演算蓍草策数来占卜吉凶的方法，用五十根蓍草分、挂、揲、归，通过反复的运算得出<a href='/64' class='text-violet-600 mx-1'>六十四卦</a>，从而推断事物发展趋势，体现了古人对宇宙和自然规律的理解以及数学思维的应用。如用其他方式进行起卦，可使用<a href='/custom' class='text-cyan-600 mx-1'>自定义</a>进行AI解读。</p>
+</div>
+</div>
+<div data-slot="card-content" class="px-6 space-y-4 text-text-200">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-amber-50/20 p-4 rounded-lg">
+<h4 class="font-semibold text-text-200 mb-2">🎯 <!-- -->适用场景</h4>
+<ul class="space-y-1 text-md">
+<li>• <!-- -->探索未知可能性</li>
+<li>• <!-- -->了解事物发展趋势</li>
+<li>• <!-- -->寻求人生指导方向</li>
+<li>• <!-- -->重要决策前的参考</li>
+</ul>
+</div>
+<div class="bg-amber-50/20 p-4 rounded-lg">
+<h4 class="font-semibold text-text-200 mb-2">⚡ <!-- -->特点优势</h4>
+<ul class="space-y-1 text-md">
+<li>• <!-- -->完全随机，不受主观影响</li>
+<li>• <!-- -->传统正宗，历史悠久</li>
+<li>• <!-- -->结果客观，具有权威性</li>
+<li>• <!-- -->适合各种类型的问题</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--$!-->
+<!--/$-->
+</div>
+<!--$-->
+<!--/$-->
+</main>
+<section id="footer" class="py-16 max-w-5xl mx-auto">
+<div class="container mx-auto px-4">
+<footer>
+<div class="flex flex-col items-center justify-between gap-10 text-center lg:flex-row lg:text-left">
+<div class="flex w-full max-w-96 shrink flex-col items-center justify-between gap-6 lg:items-start">
+<div class="space-y-2">
+<img src="https://img.time.actor/gua512.png" alt="时者问卦" class="h-11 rounded-lg mx-auto lg:mx-0"/>
+<p class="text-2xl font-semibold">时者问卦</p>
+<p class="text-sm text-muted-foreground">融合易经六十四卦智慧与现代 AI 技术</p>
+</div>
+<ul class="flex items-center space-x-2 text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="mailto:support@time.actor" target="" rel="noopener noreferrer">
+<svg/>
+</a>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-3 gap-6 lg:gap-20 min-w-96">
+<div>
+<h3 class="mb-6 font-bold">关于我们</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="/" target="" rel="noopener noreferrer">首页</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#features" target="" rel="noopener noreferrer">功能特色</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#showcases" target="" rel="noopener noreferrer">案例展示</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#pricing" target="" rel="noopener noreferrer">价格方案</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#faq" target="" rel="noopener noreferrer">常见问题</a>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 font-bold">功能模块</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="/dayan" target="" rel="noopener noreferrer">大衍筮法</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/meihua" target="" rel="noopener noreferrer">梅花易数</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/xiaoliuren" target="" rel="noopener noreferrer">小六壬</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/liuyao" target="" rel="noopener noreferrer">六爻起卦</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/custom" target="" rel="noopener noreferrer">自定义起卦</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/64" target="" rel="noopener noreferrer">六十四卦</a>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 font-bold">其他服务</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="https://bazi.time.actor/zh" target="_blank" rel="noopener noreferrer">AI八字</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://xuankong.time.actor/zh" target="_blank" rel="noopener noreferrer">AI风水</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://qian.time.actor/" target="_blank" rel="noopener noreferrer">AI解签</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://dao.time.actor/" target="_blank" rel="noopener noreferrer">时者典籍</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://tarot.time.actor/zh" target="_blank" rel="noopener noreferrer">AI塔罗</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://timeactor.userjot.com/" target="_blank" rel="noopener noreferrer">问题反馈</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col justify-between gap-4 border-t pt-8 text-center text-sm font-medium text-muted-foreground lg:flex-row lg:items-center lg:text-left">
+<p>© <!-- -->2026<!-- -->
+<a href="https://time.actor" target="_blank" rel="noopener noreferrer">TIMEACTOR</a>
+</p>
+<ul class="flex justify-center gap-4 lg:justify-start">
+<li class="hover:text-primary">
+<a href="https://time.actor/privacy.html" target="_blank">隐私政策</a>
+</li>
+<li class="hover:text-primary">
+<a href="https://time.actor/terms.html" target="_blank">服务条款</a>
+</li>
+<li class="hover:text-primary">
+<a href="https://time.actor/refund.html" target="_blank">退款政策</a>
+</li>
+</ul>
+</div>
+<div class="mt-5">
+<div class="flex flex-col items-center gap-3">
+<div class="flex flex-wrap justify-center gap-1 p-1 bg-bg-200 rounded-full">
+<a href="https://gua.time.actor" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+bg-background text-foreground shadow-sm
+" title="中文" hrefLang="zh" rel="alternate">
+<span class="px-1">简体中文</span>
+</a>
+<a href="https://gua.time.actor/zh-Hant" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="العربية" hrefLang="zh-Hant" rel="alternate">
+<span class="px-1">繁體中文</span>
+</a>
+<a href="https://gua.time.actor/en" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="English" hrefLang="en" rel="alternate">
+<span class="px-1">English</span>
+</a>
+<a href="https://gua.time.actor/ja" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="日本語" hrefLang="ja" rel="alternate">
+<span class="px-1">日本語</span>
+</a>
+<a href="https://gua.time.actor/de" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Deutsch" hrefLang="de" rel="alternate">
+<span class="px-1">Deutsch</span>
+</a>
+<a href="https://gua.time.actor/ko" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="한국어" hrefLang="ko" rel="alternate">
+<span class="px-1">한국어</span>
+</a>
+<a href="https://gua.time.actor/ru" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Русский" hrefLang="ru" rel="alternate">
+<span class="px-1">Русский</span>
+</a>
+<a href="https://gua.time.actor/fr" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Français" hrefLang="fr" rel="alternate">
+<span class="px-1">Français</span>
+</a>
+<a href="https://gua.time.actor/ar" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="العربية" hrefLang="ar" rel="alternate">
+<span class="px-1">العربية</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,941 @@
+<body class="h-full antialiased bg-bg-100">
+<div hidden="">
+<!--$-->
+<!--/$-->
+</div>
+<div class="min-h-full">
+<div class="fixed top-4 right-4 md:top-8 md:right-8 z-50 flex items-center gap-3">
+<button data-slot="dropdown-menu-trigger" class="inline-flex items-center justify-center whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 h-8 gap-1.5 has-[&gt;svg]:px-2.5 w-[30px] px-0 font-mono text-sm font-bold tracking-[0.09375rem] rounded-none text-accent-foreground/80" type="button" id="radix-_R_asdb_" aria-haspopup="menu" aria-expanded="false" data-state="closed">简</button>
+<div class="flex items-center">
+<button type="button" class="cursor-pointer shadow-none border-0 focus:outline-none focus:ring-0" id="radix-_R_1qsdb_" aria-haspopup="menu" aria-expanded="false" data-state="closed" data-slot="tooltip-trigger">
+<svg/>
+</button>
+</div>
+</div>
+<div class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 z-50 w-full bg-background backdrop-blur supports-[backdrop-filter]:bg-background/60 border-t-[0.5px] pb-1-safe" style="padding-bottom:env(safe-area-inset-bottom)">
+<div class="grid h-16 grid-cols-5 px-4">
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/xiaoliuren">
+<svg/>
+<span class="w-full truncate px-1 text-center">道家小六壬</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/dayan">
+<svg/>
+<span class="w-full truncate px-1 text-center">大衍筮法</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/meihua">
+<svg/>
+<span class="w-full truncate px-1 text-center">梅花易数</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/liuyao">
+<svg/>
+<span class="w-full truncate px-1 text-center">六爻起卦</span>
+</a>
+<a class="flex flex-col items-center justify-center text-xs font-medium text-muted-foreground hover:text-foreground" href="/custom">
+<svg/>
+<span class="w-full truncate px-1 text-center">手动起卦</span>
+</a>
+</div>
+</div>
+<button type="button" class="fixed z-40 flex items-center justify-center duration-300 bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-8 md:right-8 size-12 rounded-full bg-primary/5 backdrop-blur-sm text-amber-600 hover:bg-amber-600/90 transition-all hover:scale-110 hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="开始引导" title="开始引导">
+<svg/>
+</button>
+<main>
+<div class="pt-25">
+<div class="container mx-auto px-4">
+<div class="mb-8">
+<button data-slot="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:hover:bg-accent/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 text-text-500 hover:text-text-100 hover:bg-bg-300 absolute top-4 left-4 md:top-8 md:left-8">
+<svg/>返回首页</button>
+<div class="text-center space-y-10 pb-5">
+<h1 class="font-serif font-bold text-5xl md:text-7xl text-text-100">六十四卦</h1>
+<p class="font-serif font-medium text-text-300 text-xl md:text-2xl max-w-2xl mx-auto px-4">探索古老智慧，洞察人生百态。周易六十四卦涵盖天地人事变化规律。</p>
+</div>
+</div>
+<div class="max-w-md mx-auto mb-8">
+<div class="relative">
+<svg/>
+<input type="text" data-slot="input" class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 rounded-md border px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-white/70 border-stone-200 focus:border-amber-300 focus:ring-amber-200" placeholder="搜索序号、卦名、卦象或卦辞..." value=""/>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4" style="opacity:0">
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">1</div>
+<div class="text-9xl text-stone-700">䷀</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">乾卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上乾下 乾为天</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">2</div>
+<div class="text-9xl text-stone-700">䷁</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">坤卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上坤下 坤为地</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨，利牝马之贞。君子有攸往，先迷后得主，利西南得朋，东北丧朋。安贞吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">3</div>
+<div class="text-9xl text-stone-700">䷂</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">屯卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上震下 水雷屯</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨利贞，勿用有攸往，利建侯。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">4</div>
+<div class="text-9xl text-stone-700">䷃</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">蒙卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上坎下 山水蒙</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">5</div>
+<div class="text-9xl text-stone-700">䷄</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">需卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上乾下 水天需</p>
+<p class="text-xs text-stone-500 line-clamp-2">有孚，光亨，贞吉。利涉大川。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">6</div>
+<div class="text-9xl text-stone-700">䷅</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">讼卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上坎下 天水讼</p>
+<p class="text-xs text-stone-500 line-clamp-2">有孚，窒惕，中吉，终凶。利见大人，不利涉大川。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">7</div>
+<div class="text-9xl text-stone-700">䷆</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">师卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上坎下 地水师</p>
+<p class="text-xs text-stone-500 line-clamp-2">贞，丈人吉，无咎。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">8</div>
+<div class="text-9xl text-stone-700">䷇</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">比卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上坤下 水地比</p>
+<p class="text-xs text-stone-500 line-clamp-2">吉。原筮，元永贞，无咎。不宁方来，后夫凶。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">9</div>
+<div class="text-9xl text-stone-700">䷈</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">小畜卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上乾下 风天小畜</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。密云不雨，自我西郊。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">10</div>
+<div class="text-9xl text-stone-700">䷉</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">履卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上兑下 天泽履</p>
+<p class="text-xs text-stone-500 line-clamp-2">履虎尾，不咥人，亨。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">11</div>
+<div class="text-9xl text-stone-700">䷊</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">泰卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上乾下 地天泰</p>
+<p class="text-xs text-stone-500 line-clamp-2">小往大来，吉亨。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">12</div>
+<div class="text-9xl text-stone-700">䷋</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">否卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上坤下 天地否</p>
+<p class="text-xs text-stone-500 line-clamp-2">否之匪人，不利君子贞，大往小来。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">13</div>
+<div class="text-9xl text-stone-700">䷌</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">同人卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上离下 天火同人</p>
+<p class="text-xs text-stone-500 line-clamp-2">同人于野，亨。利涉大川，利君子贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">14</div>
+<div class="text-9xl text-stone-700">䷍</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">大有卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上乾下 火天大有</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">15</div>
+<div class="text-9xl text-stone-700">䷎</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">谦卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上艮下 地山谦</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。君子有终。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">16</div>
+<div class="text-9xl text-stone-700">䷏</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">豫卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上坤下 雷地豫</p>
+<p class="text-xs text-stone-500 line-clamp-2">利建侯行师。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">17</div>
+<div class="text-9xl text-stone-700">䷐</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">随卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上震下 泽雷随</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨利贞，无咎。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">18</div>
+<div class="text-9xl text-stone-700">䷑</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">蛊卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上巽下 山风蛊</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨，利涉大川。先甲三日，后甲三日。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">19</div>
+<div class="text-9xl text-stone-700">䷒</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">临卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上兑下 地泽临</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨利贞。至于八月有凶。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">20</div>
+<div class="text-9xl text-stone-700">䷓</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">观卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上坤下 风地观</p>
+<p class="text-xs text-stone-500 line-clamp-2">盥而不荐，有孚颙若。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">21</div>
+<div class="text-9xl text-stone-700">䷔</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">噬嗑卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上震下 火雷噬嗑</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。利用狱。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">22</div>
+<div class="text-9xl text-stone-700">䷕</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">贲卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上离下 山火贲</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。小利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">23</div>
+<div class="text-9xl text-stone-700">䷖</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">剥卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上坤下 山地剥</p>
+<p class="text-xs text-stone-500 line-clamp-2">不利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">24</div>
+<div class="text-9xl text-stone-700">䷗</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">复卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上震下 地雷复</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。出入无疾，朋来无咎。反复其道，七日来复，利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">25</div>
+<div class="text-9xl text-stone-700">䷘</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">无妄卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上震下 天雷无妄</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨利贞。其匪正有眚，不利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">26</div>
+<div class="text-9xl text-stone-700">䷙</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">大畜卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上乾下 山天大畜</p>
+<p class="text-xs text-stone-500 line-clamp-2">利贞，不家食吉，利涉大川。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">27</div>
+<div class="text-9xl text-stone-700">䷚</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">颐卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上震下 山雷颐</p>
+<p class="text-xs text-stone-500 line-clamp-2">贞吉。观颐，自求口实。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">28</div>
+<div class="text-9xl text-stone-700">䷛</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">大过卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上巽下 泽风大过</p>
+<p class="text-xs text-stone-500 line-clamp-2">栋桡，利有攸往，亨。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">29</div>
+<div class="text-9xl text-stone-700">䷜</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">坎卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上坎下 坎为水</p>
+<p class="text-xs text-stone-500 line-clamp-2">习坎，有孚，维心亨，行有尚。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">30</div>
+<div class="text-9xl text-stone-700">䷝</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">离卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上离下 离为火</p>
+<p class="text-xs text-stone-500 line-clamp-2">利贞，亨。畜牝牛，吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">31</div>
+<div class="text-9xl text-stone-700">䷞</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">咸卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上艮下 泽山咸</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，利贞，取女吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">32</div>
+<div class="text-9xl text-stone-700">䷟</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">恒卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上巽下 雷风恒</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，无咎，利贞，利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">33</div>
+<div class="text-9xl text-stone-700">䷠</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">遁卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上艮下 天山遁</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，小利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">34</div>
+<div class="text-9xl text-stone-700">䷡</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">大壮卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上乾下 雷天大壮</p>
+<p class="text-xs text-stone-500 line-clamp-2">利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">35</div>
+<div class="text-9xl text-stone-700">䷢</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">晋卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上坤下 火地晋</p>
+<p class="text-xs text-stone-500 line-clamp-2">康侯用锡马蕃庶，昼日三接。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">36</div>
+<div class="text-9xl text-stone-700">䷣</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">明夷卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上离下 地火明夷</p>
+<p class="text-xs text-stone-500 line-clamp-2">利艰贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">37</div>
+<div class="text-9xl text-stone-700">䷤</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">家人卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上离下 风火家人</p>
+<p class="text-xs text-stone-500 line-clamp-2">利女贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">38</div>
+<div class="text-9xl text-stone-700">䷥</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">睽卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上兑下 火泽睽</p>
+<p class="text-xs text-stone-500 line-clamp-2">小事吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">39</div>
+<div class="text-9xl text-stone-700">䷦</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">蹇卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上艮下 水山蹇</p>
+<p class="text-xs text-stone-500 line-clamp-2">利西南，不利东北；利见大人，贞吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">40</div>
+<div class="text-9xl text-stone-700">䷧</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">解卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上坎下 雷水解</p>
+<p class="text-xs text-stone-500 line-clamp-2">利西南，无所往，其来复吉。有攸往，夙吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">41</div>
+<div class="text-9xl text-stone-700">䷨</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">损卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上兑下 山泽损</p>
+<p class="text-xs text-stone-500 line-clamp-2">有孚，元吉，无咎，可贞，利有攸往。曷之用，二簋可用享。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">42</div>
+<div class="text-9xl text-stone-700">䷩</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">益卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上震下 风雷益</p>
+<p class="text-xs text-stone-500 line-clamp-2">利有攸往，利涉大川。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">43</div>
+<div class="text-9xl text-stone-700">䷪</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">夬卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上乾下 泽天夬</p>
+<p class="text-xs text-stone-500 line-clamp-2">扬于王庭，孚号，有厉，告自邑，不利即戎，利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">44</div>
+<div class="text-9xl text-stone-700">䷫</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">姤卦</h2>
+<p class="text-xs text-stone-500 mb-1">乾上巽下 天风姤</p>
+<p class="text-xs text-stone-500 line-clamp-2">女壮，勿用取女。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">45</div>
+<div class="text-9xl text-stone-700">䷬</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">萃卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上坤下 泽地萃</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。王假有庙，利见大人，亨，利贞。用大牲吉，利有攸往。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">46</div>
+<div class="text-9xl text-stone-700">䷭</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">升卦</h2>
+<p class="text-xs text-stone-500 mb-1">坤上巽下 地风升</p>
+<p class="text-xs text-stone-500 line-clamp-2">元亨，用见大人，勿恤，南征吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">47</div>
+<div class="text-9xl text-stone-700">䷮</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">困卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上坎下 泽水困</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，贞，大人吉，无咎，有言不信。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">48</div>
+<div class="text-9xl text-stone-700">䷯</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">井卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上巽下 水风井</p>
+<p class="text-xs text-stone-500 line-clamp-2">改邑不改井，无丧无得，往来井井。汔至，亦未繘井，羸其瓶，凶。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">49</div>
+<div class="text-9xl text-stone-700">䷰</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">革卦</h2>
+<p class="text-xs text-stone-500 mb-1">上兑下离 泽火革</p>
+<p class="text-xs text-stone-500 line-clamp-2">巳日乃孚，元亨利贞，悔亡。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">50</div>
+<div class="text-9xl text-stone-700">䷱</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">鼎卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上巽下 火风鼎</p>
+<p class="text-xs text-stone-500 line-clamp-2">元吉，亨。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">51</div>
+<div class="text-9xl text-stone-700">䷲</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">震卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上震下 震为雷</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。震来虩虩，笑言哑哑。震惊百里，不丧匕鬯。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">52</div>
+<div class="text-9xl text-stone-700">䷳</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">艮卦</h2>
+<p class="text-xs text-stone-500 mb-1">艮上艮下 艮为山</p>
+<p class="text-xs text-stone-500 line-clamp-2">艮其背，不获其身，行其庭，不见其人，无咎。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">53</div>
+<div class="text-9xl text-stone-700">䷴</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">渐卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上艮下 风山渐</p>
+<p class="text-xs text-stone-500 line-clamp-2">女归吉，利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">54</div>
+<div class="text-9xl text-stone-700">䷵</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">归妹卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上兑下 雷泽归妹</p>
+<p class="text-xs text-stone-500 line-clamp-2">征凶，无攸利。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">55</div>
+<div class="text-9xl text-stone-700">䷶</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">丰卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上离下 雷火丰</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。王假之，勿忧，宜日中。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">56</div>
+<div class="text-9xl text-stone-700">䷷</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">旅卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上艮下 火山旅</p>
+<p class="text-xs text-stone-500 line-clamp-2">小亨，旅贞吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">57</div>
+<div class="text-9xl text-stone-700">䷸</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">巽卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上巽下 巽为风</p>
+<p class="text-xs text-stone-500 line-clamp-2">小亨，利有攸往，利见大人。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">58</div>
+<div class="text-9xl text-stone-700">䷹</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">兑卦</h2>
+<p class="text-xs text-stone-500 mb-1">兑上兑下 兑为泽</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">59</div>
+<div class="text-9xl text-stone-700">䷺</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">涣卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上坎下 风水涣</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。王假有庙，利涉大川，利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">60</div>
+<div class="text-9xl text-stone-700">䷻</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">节卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上兑下 水泽节</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨。苦节不可贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">61</div>
+<div class="text-9xl text-stone-700">䷼</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">中孚卦</h2>
+<p class="text-xs text-stone-500 mb-1">巽上兑下 风泽中孚</p>
+<p class="text-xs text-stone-500 line-clamp-2">豚鱼吉，利涉大川，利贞。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">62</div>
+<div class="text-9xl text-stone-700">䷽</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">小过卦</h2>
+<p class="text-xs text-stone-500 mb-1">震上艮下 雷山小过</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，利贞，可小事，不可大事。飞鸟遗之音，不宜上宜下，大吉。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">63</div>
+<div class="text-9xl text-stone-700">䷾</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">既济卦</h2>
+<p class="text-xs text-stone-500 mb-1">坎上离下 水火既济</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，小利贞，初吉终乱。</p>
+</div>
+</div>
+</div>
+<div style="opacity:0;transform:translateY(20px)">
+<div data-slot="card" class="text-card-foreground gap-6 rounded-xl border py-6 shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-105 bg-white/80 hover:bg-white border-stone-200 hover:border-amber-300 h-full flex flex-col">
+<div data-slot="card-content" class="p-4 text-center flex flex-col h-full">
+<div class="font-serif italic text-base text-stone-500">64</div>
+<div class="text-9xl text-stone-700">䷿</div>
+<h2 class="font-serif text-3xl font-bold text-stone-800 mb-2">未济卦</h2>
+<p class="text-xs text-stone-500 mb-1">离上坎下 火水未济</p>
+<p class="text-xs text-stone-500 line-clamp-2">亨，小狐汔济，濡其尾，无攸利。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-12 pb-8 border-b border-stone-200" style="opacity:0">
+<p class="text-stone-500">共显示 64 个卦象</p>
+</div>
+</div>
+</div>
+<!--$-->
+<!--/$-->
+</main>
+<section id="footer" class="py-16 max-w-5xl mx-auto">
+<div class="container mx-auto px-4">
+<footer>
+<div class="flex flex-col items-center justify-between gap-10 text-center lg:flex-row lg:text-left">
+<div class="flex w-full max-w-96 shrink flex-col items-center justify-between gap-6 lg:items-start">
+<div class="space-y-2">
+<img src="https://img.time.actor/gua512.png" alt="时者问卦" class="h-11 rounded-lg mx-auto lg:mx-0"/>
+<p class="text-2xl font-semibold">时者问卦</p>
+<p class="text-sm text-muted-foreground">融合易经六十四卦智慧与现代 AI 技术</p>
+</div>
+<ul class="flex items-center space-x-2 text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="mailto:support@time.actor" target="" rel="noopener noreferrer">
+<svg/>
+</a>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-3 gap-6 lg:gap-20 min-w-96">
+<div>
+<h3 class="mb-6 font-bold">关于我们</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="/" target="" rel="noopener noreferrer">首页</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#features" target="" rel="noopener noreferrer">功能特色</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#showcases" target="" rel="noopener noreferrer">案例展示</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#pricing" target="" rel="noopener noreferrer">价格方案</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/#faq" target="" rel="noopener noreferrer">常见问题</a>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 font-bold">功能模块</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="/dayan" target="" rel="noopener noreferrer">大衍筮法</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/meihua" target="" rel="noopener noreferrer">梅花易数</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/xiaoliuren" target="" rel="noopener noreferrer">小六壬</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/liuyao" target="" rel="noopener noreferrer">六爻起卦</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/custom" target="" rel="noopener noreferrer">自定义起卦</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="/64" target="" rel="noopener noreferrer">六十四卦</a>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="mb-6 font-bold">其他服务</h3>
+<ul class="space-y-4 text-sm text-muted-foreground">
+<li class="font-medium hover:text-primary">
+<a href="https://bazi.time.actor/zh" target="_blank" rel="noopener noreferrer">AI八字</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://xuankong.time.actor/zh" target="_blank" rel="noopener noreferrer">AI风水</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://qian.time.actor/" target="_blank" rel="noopener noreferrer">AI解签</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://dao.time.actor/" target="_blank" rel="noopener noreferrer">时者典籍</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://tarot.time.actor/zh" target="_blank" rel="noopener noreferrer">AI塔罗</a>
+</li>
+<li class="font-medium hover:text-primary">
+<a href="https://timeactor.userjot.com/" target="_blank" rel="noopener noreferrer">问题反馈</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col justify-between gap-4 border-t pt-8 text-center text-sm font-medium text-muted-foreground lg:flex-row lg:items-center lg:text-left">
+<p>© <!-- -->2026<!-- -->
+<a href="https://time.actor" target="_blank" rel="noopener noreferrer">TIMEACTOR</a>
+</p>
+<ul class="flex justify-center gap-4 lg:justify-start">
+<li class="hover:text-primary">
+<a href="https://time.actor/privacy.html" target="_blank">隐私政策</a>
+</li>
+<li class="hover:text-primary">
+<a href="https://time.actor/terms.html" target="_blank">服务条款</a>
+</li>
+<li class="hover:text-primary">
+<a href="https://time.actor/refund.html" target="_blank">退款政策</a>
+</li>
+</ul>
+</div>
+<div class="mt-5">
+<div class="flex flex-col items-center gap-3">
+<div class="flex flex-wrap justify-center gap-1 p-1 bg-bg-200 rounded-full">
+<a href="https://gua.time.actor" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+bg-background text-foreground shadow-sm
+" title="中文" hrefLang="zh" rel="alternate">
+<span class="px-1">简体中文</span>
+</a>
+<a href="https://gua.time.actor/zh-Hant" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="العربية" hrefLang="zh-Hant" rel="alternate">
+<span class="px-1">繁體中文</span>
+</a>
+<a href="https://gua.time.actor/en" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="English" hrefLang="en" rel="alternate">
+<span class="px-1">English</span>
+</a>
+<a href="https://gua.time.actor/ja" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="日本語" hrefLang="ja" rel="alternate">
+<span class="px-1">日本語</span>
+</a>
+<a href="https://gua.time.actor/de" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Deutsch" hrefLang="de" rel="alternate">
+<span class="px-1">Deutsch</span>
+</a>
+<a href="https://gua.time.actor/ko" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="한국어" hrefLang="ko" rel="alternate">
+<span class="px-1">한국어</span>
+</a>
+<a href="https://gua.time.actor/ru" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Русский" hrefLang="ru" rel="alternate">
+<span class="px-1">Русский</span>
+</a>
+<a href="https://gua.time.actor/fr" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="Français" hrefLang="fr" rel="alternate">
+<span class="px-1">Français</span>
+</a>
+<a href="https://gua.time.actor/ar" class="
+flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all duration-200
+text-muted-foreground hover:text-foreground hover:bg-background/50
+" title="العربية" hrefLang="ar" rel="alternate">
+<span class="px-1">العربية</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</section>
+</div>
+</body>
+</html>
