@@ -8,6 +8,10 @@
 - `时者问卦-功能实现分析报告.md` — 五种起卦算法原理、动画步骤、AI 接口、排盘查表的深度分析
 - `site/` — 原站抓取镜像（各页面 HTML + Next.js 构建脚本），仅作视觉与交互参考，不含 CSS
 
+## 运行注意
+
+- 本机 3100 端口是 `npm start` 的生产服务器，直接读 `.next/`。每次 `npm run build` 之后都要重启它（`PORT=3100 npm start`）：旧进程仍引用已被覆盖的脚本块，页面能打开但点击无反应。
+
 ## Agent skills
 
 ### Issue tracker
