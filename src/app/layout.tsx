@@ -53,6 +53,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="zh"
       className={`${inter.variable} ${notoSerifSC.variable} h-full antialiased`}
+      // 下面那个内联脚本会在水合之前给 <html> 加上 js 类，服务端渲染的 className 里没有它；
+      // 不加 suppressHydrationWarning，React 会判定「服务端文本与客户端不一致」并把整棵树在客户端重画一遍
+      suppressHydrationWarning
     >
       <body className="h-full antialiased bg-bg-100">
         {/* 只有脚本真的执行时才给 <html> 打上 js 标记；globals.css 里的渐入动画只对 .js 生效，
