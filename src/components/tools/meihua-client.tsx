@@ -16,7 +16,8 @@ const STEP_MS = 850;
 function TimeForm({ now, onCast }: { now: Date | null; onCast: (d: Date) => void }) {
   // now 由父组件在挂载后传入；服务端/首帧为 null，用固定占位，避免 hydration 不一致
   const [y, setY] = useState(now?.getFullYear() ?? 2000);
-  const [m, setM] = useState(now?.getMonth() ?? 1);
+  // getMonth() 从 0 起，而下拉选项是 1–12 月，所以初始值要 +1，否则默认停在上个月
+  const [m, setM] = useState((now?.getMonth() ?? 0) + 1);
   const [d, setD] = useState(now?.getDate() ?? 1);
   const [h, setH] = useState(now?.getHours() ?? 0);
   const [min, setMin] = useState(now?.getMinutes() ?? 0);

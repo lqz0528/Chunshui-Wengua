@@ -55,6 +55,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={`${inter.variable} ${notoSerifSC.variable} h-full antialiased`}
     >
       <body className="h-full antialiased bg-bg-100">
+        {/* 只有脚本真的执行时才给 <html> 打上 js 标记；globals.css 里的渐入动画只对 .js 生效，
+            这样即使脚本块加载失败（例如重新构建后旧页面引用的脚本块已不存在），页面正文也能直接显示，而不是一片空白。
+            这里必须是同步执行的原始内联脚本（不能用 next/script：它会排队等框架脚本加载后才执行，会造成先显示再隐藏的闪烁） */}
+        <script
+          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js")` }}
+        />
         <SiteChrome />
         <AiDrawerProvider>{children}</AiDrawerProvider>
         <SiteFooter />

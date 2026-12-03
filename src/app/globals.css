@@ -226,15 +226,16 @@
   scrollbar-color: hsl(var(--border)) transparent;
 }
 
-/* 进入视口淡入（首页各区块） */
-.reveal {
+/* 进入视口淡入（首页各区块）。只在脚本可用时（<html> 带 .js，由 layout 的内联脚本添加）隐藏初始态，
+   脚本没跑起来时内容直接可见，页面不会一片空白 */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
