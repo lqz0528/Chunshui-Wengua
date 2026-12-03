@@ -33,7 +33,9 @@ export function SiteChrome() {
     return () => window.removeEventListener("scroll", close);
   }, []);
 
-  // 全站：[data-reveal] 元素进入视口时淡入
+  // 全站：[data-reveal] 与 .reveal 元素进入视口时淡入。
+  // 两者都要认：工具页的写法是外层 div 标 data-reveal、内层卡片单独写 class="reveal"，
+  // 如果只观察 [data-reveal]，内层卡片永远拿不到 is-visible，会一直停在 opacity:0（页面看着是空白）。
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -48,7 +50,7 @@ export function SiteChrome() {
     );
     const attach = () =>
       document
-        .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)")
+        .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible), .reveal:not(.is-visible)")
         .forEach((el) => {
           // 已在视口内的直接显示（避免首屏闪烁），其余交给观察器
           const r = el.getBoundingClientRect();
