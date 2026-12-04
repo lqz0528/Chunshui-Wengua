@@ -27,7 +27,7 @@ export function PricingSection() {
       <div className="container mx-auto px-4">
         <Reveal className="mb-10 space-y-8 text-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-text-300 md:text-4xl">时者会员与积分</h2>
+            <h2 className="text-3xl font-bold text-text-300 md:text-4xl">春水会员与积分</h2>
             <p className="text-lg text-muted-foreground">会员每周获得更多积分，也可随时购买长期有效的附加积分</p>
           </div>
           <div className="mx-auto max-w-sm">
@@ -76,10 +76,10 @@ export function PricingSection() {
             </div>
           </div>
 
-          {/* 时者会员 */}
+          {/* 春水会员 */}
           <div className="flex flex-col rounded-xl border-[0.5px] border-border-300/15 bg-card py-10 shadow-none md:border-l-[0.5px]">
             <div className="grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 text-center">
-              <div className="text-xl font-semibold">时者会员</div>
+              <div className="text-xl font-semibold">春水会员</div>
               <div className="flex items-baseline justify-center gap-2">
                 <span className="text-3xl font-bold text-text-300">¥{current.price}</span>
                 <span className="text-sm text-muted-foreground">/{current.label}</span>

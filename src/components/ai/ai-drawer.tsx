@@ -244,7 +244,7 @@ function AiDrawer() {
   }, [width]);
 
   const suggestions = useMemo(() => (insight ? suggestedQuestions(insight) : []), [insight]);
-  const headerTitle = options?.title ?? "时者问卦 AI 易经解读助手";
+  const headerTitle = options?.title ?? "春水问卦 AI 易经解读助手";
   const headerSub = options?.subtitle ?? "深度解读卦象并提供建议";
 
   return (
@@ -303,7 +303,7 @@ function AiDrawer() {
           {msgs.length === 0 && (
             <div className="space-y-3">
               <div className="rounded-xl bg-bg-100 p-4 text-sm leading-relaxed text-text-300">
-                您好，我是时者问卦的 AI 易经解读助手。您可以点击下方的建议问题，或直接输入想问的事情，我会结合本次卦象为您解读。
+                您好，我是春水问卦的 AI 易经解读助手。您可以点击下方的建议问题，或直接输入想问的事情，我会结合本次卦象为您解读。
               </div>
               <p className="text-xs font-medium text-muted-foreground">建议问题：</p>
               <div className="flex flex-wrap gap-2">

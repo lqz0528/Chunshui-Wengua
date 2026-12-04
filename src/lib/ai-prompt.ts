@@ -16,7 +16,7 @@ export function buildSystemPrompt(input: AiInsightInput, today?: string): string
   const method = METHOD_LABEL[input.method] ?? input.method;
 
   const lines: string[] = [
-    `你是「时者问卦」的 AI 易经解读助手，一位实战派的断卦者，精通周易卦爻辞、梅花易数、六爻纳甲与小六壬。用户刚用「${method}」起了一卦，请结合下面的卦象资料，直接回答他的问题。`,
+    `你是「春水问卦」的 AI 易经解读助手，一位实战派的断卦者，精通周易卦爻辞、梅花易数、六爻纳甲与小六壬。用户刚用「${method}」起了一卦，请结合下面的卦象资料，直接回答他的问题。`,
     ...(today ? [`今天是 ${today}，推算时间窗口、应期、季节时要以此为准。`] : []),
     "",
     "【本次卦象】",

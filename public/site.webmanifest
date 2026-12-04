@@ -1,11 +1,11 @@
 {
-  "name": "时者问卦 - 易经占卜与AI解析",
-  "short_name": "时者问卦",
+  "name": "春水问卦 - 易经占卜与AI解析",
+  "short_name": "春水问卦",
   "description": "融合易经六十四卦智慧与现代 AI 技术",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF9F5",
-  "theme_color": "#FAF9F5",
+  "background_color": "#DFEDFB",
+  "theme_color": "#DFEDFB",
   "orientation": "portrait-primary",
   "lang": "zh-CN",
   "icons": [

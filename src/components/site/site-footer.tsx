@@ -46,8 +46,8 @@ export function SiteFooter() {
             <div className="flex w-full max-w-96 shrink flex-col items-center justify-between gap-6 lg:items-start">
               <div className="flex flex-col items-center gap-2 lg:items-start">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/gua/gua512.png" alt="时者问卦" className="h-11 rounded-lg" />
-                <p className="text-2xl font-semibold">时者问卦</p>
+                <img src="/gua/gua512.png" alt="春水问卦" className="h-11 rounded-lg" />
+                <p className="text-2xl font-semibold">春水问卦</p>
               </div>
               <p className="text-sm text-muted-foreground">融合易经六十四卦智慧与现代 AI 技术</p>
               <a

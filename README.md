@@ -1,4 +1,4 @@
-# 时者问卦 · 前端复刻
+# 春水问卦 · 前端复刻
 
 参考 [gua.time.actor](https://gua.time.actor)（TIMEACTOR 出品）复刻的中式占卜 + AI 解读网站前端。Next.js App Router + Tailwind CSS v4 + Framer Motion（`motion`）+ tyme4ts 农历库。
 
@@ -6,6 +6,7 @@
 
 ```bash
 npm install        # 已安装可跳过
+cp .env.example .env.local   # 填入自己的 AI key（不填则使用演示回复）
 npm run dev        # 开发模式 http://localhost:3000
 npm run build && npm run start   # 正式构建 + 启动
 ```

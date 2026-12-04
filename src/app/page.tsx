@@ -89,7 +89,7 @@ export default function HomePage() {
                 <span className="m-2 mr-1 inline-flex h-3 w-3 rounded-full border-2 border-green-50/50 bg-green-400 shadow-sm shadow-green-300/50" />
                 AI 解读 · 大衍筮法 · 梅花易数 · 小六壬
               </span>
-              <h1 className="font-serif text-5xl font-bold tracking-tighter text-text-100 text-shadow-md md:text-8xl lg:text-9xl">时者问卦</h1>
+              <h1 className="font-serif text-5xl font-bold tracking-tighter text-text-100 text-shadow-md md:text-8xl lg:text-9xl">春水问卦</h1>
               <p className="mx-auto max-w-2xl font-serif text-xl font-medium text-text-300 md:text-2xl">
                 融合易经
                 <Link href="/64" className="text-amber-600 hover:underline">
@@ -138,8 +138,8 @@ export default function HomePage() {
       <section id="features" className="py-0 md:py-10">
         <div className="container mx-auto px-4">
           <Reveal className="mb-16 space-y-8 text-center">
-            <h2 className="text-4xl font-bold text-stone-800 md:text-5xl">古老智慧 · 现代科技</h2>
-            <p className="mx-auto max-w-3xl text-xl leading-relaxed text-stone-600">
+            <h2 className="text-4xl font-bold text-slate-800 md:text-5xl">古老智慧 · 现代科技</h2>
+            <p className="mx-auto max-w-3xl text-xl leading-relaxed text-slate-600">
               将传统易经
               <Link href="/64" className="text-amber-600 hover:underline">
                 六十四卦
@@ -174,7 +174,7 @@ export default function HomePage() {
 
           <Reveal className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 py-10 lg:grid-cols-2">
             <div className="space-y-8">
-              <h3 className="text-3xl font-bold text-text-300">为什么选择时者问卦？</h3>
+              <h3 className="text-3xl font-bold text-text-300">为什么选择春水问卦？</h3>
               <div className="space-y-6">
                 {[
                   ["📊", "深度分析", "超越简单吉凶判断，提供丰富背景信息和细致入微的分析"],
@@ -292,7 +292,7 @@ export default function HomePage() {
                   <ArrowRight className="size-4" />
                 </Link>
               </div>
-              <p className="mt-5 text-sm">立即免费获得时者会员完整体验 • 无需信用卡 • 随时取消</p>
+              <p className="mt-5 text-sm">立即免费获得春水会员完整体验 • 无需信用卡 • 随时取消</p>
             </div>
           </Reveal>
         </div>
